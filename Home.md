@@ -51,8 +51,7 @@ HEADER(options) ::= <<
 <items>  
 >> 
 RECORD(data, options) ::= <<  
-   <item rdf:about="{options.uri}{data.reference}">  
-      <reference>{data.ref}</reference>  
+   <item rdf:about="{options.uri}{data.ref}">  
       <description>{data.name}</description>  
       <quantity>{data.qty}</quantity>  
    </item>  
