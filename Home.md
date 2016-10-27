@@ -15,7 +15,7 @@ delimiters "{", "}"
 RECORD(data, options) ::= <<  
 Reference   : {data.reference}  
 Description : {data.description} [{data.quantity}]  
-****************************  
+  
 >>  
 // end of the template  
 
@@ -26,13 +26,12 @@ Contents of the resultant output file (c:\temp\myoutput.txt):
 
 Reference   : A1234  
 Description : apples [5127]  
-****************************  
+
 Reference   : A2345  
 Description : bananas [235]  
-****************************  
+
 Reference   : A3456  
 Description : pears [8756]  
-****************************  
 
 Now an alternative template, to create XML from the same input data (save as 'c:\temp\mytemplate2.stg'):  
 
