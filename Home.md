@@ -1,5 +1,5 @@
 # STELETO wiki
-STELETO is a simple command line application to convert tabular (delimited text) data into other textual formats, via a custom template. It takes a data file as input, applies the specified template and creates a text file as output. For further details of the template syntax see [http://www.stringtemplate.org/](http://www.stringtemplate.org/)
+STELETO is a simple command line application to convert tabular data into other textual formats, via a custom template. It takes a delimited text data file as input, applies the specified template and creates a text file as output. STELETO uses the StringTemplate templating engine, so for further details of the template syntax to use refer to [http://www.stringtemplate.org/](http://www.stringtemplate.org/)
 ### Example usage
 Some example comma-delimited text input (save as 'c:\tmp\mydata.csv'):  
 ```
