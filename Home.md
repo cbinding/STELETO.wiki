@@ -1,6 +1,5 @@
 # STELETO wiki
-STELETO is a simple command line application to convert tabular (delimited text) data into other textual formats, via a custom template. It takes a data file as input, applies the specified template and creates a text file as output. For further details of the template syntax see [http://www.stringtemplate.org/)](http://www.stringtemplate.org/))
-
+STELETO is a simple command line application to convert tabular (delimited text) data into other textual formats, via a custom template. It takes a data file as input, applies the specified template and creates a text file as output. For further details of the template syntax see [http://www.stringtemplate.org/](http://www.stringtemplate.org/)
 ### Example usage
 Some example comma-delimited text input (save as 'c:\temp\mydata.csv'):  
 ```
@@ -9,7 +8,6 @@ A1234,apples,5127
 A2345,bananas,235   
 A3456,pears,8756   
 ```
-
 An example template to be applied to each row in the input data (save as 'c:\temp\mytemplate1.stg'):  
 ```
 // start of the template  
@@ -20,9 +18,16 @@ Description : {data.name} [{data.qty}]
 >>  
 // end of the template  
 ```
-
-Command to perform the conversion:  
+Command to perform the conversion (STELETO -h for help):  
 `STELETO -i:"c:\temp\mydata.csv" -o:"c:\temp\myoutput.txt" -t:"c:\temp\mytemplate1.stg" -f -d:"," `
+
+The options may be present in any order:   
+-i [required] - the name of the input data file (including path)  
+-o [required] - the name of the output data file (including path)  
+-t [required] - the name of the template file (including path)  
+-f [optional] - indicates the first line of the input data contains field names  
+-d [optional] - indicates the delimiter used in the input data (default is tab delimited)  
+-p [optional] - any additional named parameters passed to the template (-p:name:value)  
 
 Contents of the resultant output file (c:\temp\myoutput.txt):  
 ```
@@ -35,7 +40,6 @@ Description : bananas [235]
 Reference   : A3456    
 Description : pears [8756]    
 ```
-
 Now an alternative template, to create some XML from the same input data (save as 'c:\temp\mytemplate2.stg'):  
 ```xml
 // start of the template  
@@ -54,7 +58,6 @@ RECORD(data, options) ::= <<
 FOOTER(options) ::= "</items>"  
 // end of the template  
 ```
-
 Command to perform the conversion:  
 `STELETO -i:"c:\temp\mydata.csv" -o:"c:\temp\myoutput.xml" -t:"c:\temp\mytemplate2.stg" -f -d:"," -p:uri:"http://temp1/"` 
 
