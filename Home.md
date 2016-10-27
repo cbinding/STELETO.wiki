@@ -19,8 +19,10 @@ Description : {data.name} [{data.qty}]
 // end of the template  
 ```
 Command to perform the conversion (STELETO -h for help):  
-`STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\myoutput.txt" -t:"c:\tmp\data2text.stg" -f -d:"," `
-
+```
+cd:\path\to\steleto  
+STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\myoutput.txt" -t:"c:\tmp\data2text.stg" -f -d:"," `
+```
 The STELETO parameters may be present in any order:   
 -i [required] - the name of the input data file (including path)  
 -o [required] - the name of the output data file (including path)  
