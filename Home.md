@@ -55,7 +55,8 @@ Command to perform the conversion:
 STELETO -i:"c:\temp\mydata.csv" -o:"c:\temp\myoutput.xml" -t:"c:\temp\mytemplate2.stg" -f -d:"," -p:uri:"http://temp1/" 
 
 Contents of the resultant output file (c:\temp\myoutput.xml):  
-<?xml version="1.0" encoding="UTF-8"?>  
+```xml
+<?xml version="1.0" encoding="UTF-8"?> 
 <items>  
    <item rdf:about="http://temp1/A1234">  
       <description>apples</description>  
@@ -64,7 +65,7 @@ Contents of the resultant output file (c:\temp\myoutput.xml):
    <item rdf:about="http://temp1/A2345">  
       <description>bananas</description>  
       <quantity>235</quantity>  
-   </item>  
+   </item>  `
    <item rdf:about="http://temp1/A3456">  
       <description>pears</description>  
       <quantity>8756</quantity>  
