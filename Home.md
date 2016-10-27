@@ -21,7 +21,7 @@ Description : {data.name} [{data.qty}]
 Command to perform the conversion (STELETO -h for help):  
 ```
 cd \path\to\steleto  
-STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\myoutput.txt" -t:"c:\tmp\data2text.stg" -f -d:"," `
+STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.txt" -t:"c:\tmp\data2text.stg" -f -d:"," 
 ```
 The STELETO parameters may be present in any order:   
 -i [required] - the name of the input data file (including path)  
@@ -31,7 +31,7 @@ The STELETO parameters may be present in any order:
 -d [optional] - indicates the delimiter used in the input data (default is tab delimited)  
 -p [optional] - any additional named parameter options passed to the template (-p:name:value)  
 
-Contents of the resultant output file (c:\tmp\myoutput.txt):  
+Contents of the resultant output file (c:\tmp\output.txt):  
 ```
 Reference   : A1234   
 Description : apples [5127]  
@@ -61,9 +61,9 @@ FOOTER(options) ::= "</items>"
 // end of the template  
 ```
 Command to perform the conversion:  
-`STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\myoutput.xml" -t:"c:\tmp\data2xml.stg" -f -d:"," -p:uri:"http://temp1/"` 
+`STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.xml" -t:"c:\tmp\data2xml.stg" -f -d:"," -p:uri:"http://temp1/"` 
 
-Contents of the resultant output file (c:\tmp\myoutput.xml):  
+Contents of the resultant output file (c:\tmp\output.xml):  
 ```xml
 <?xml version="1.0" encoding="UTF-8"?> 
 <items>  
