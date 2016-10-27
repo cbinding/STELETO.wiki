@@ -81,5 +81,5 @@ Contents of the resultant output file (c:\tmp\output.xml):
       <quantity>8756</quantity>  
    </item>  
 </items>  
-
+```
 ![Usage](https://github.com/cbinding/STELETO/blob/master/doc/STELETO-usage.png)
