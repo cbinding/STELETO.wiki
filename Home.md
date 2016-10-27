@@ -21,13 +21,13 @@ Description : {data.name} [{data.qty}]
 Command to perform the conversion (STELETO -h for help):  
 `STELETO -i:"c:\temp\mydata.csv" -o:"c:\temp\myoutput.txt" -t:"c:\temp\mytemplate1.stg" -f -d:"," `
 
-The options may be present in any order:   
+The STELETO parameters may be present in any order:   
 -i [required] - the name of the input data file (including path)  
 -o [required] - the name of the output data file (including path)  
 -t [required] - the name of the template file (including path)  
 -f [optional] - indicates the first line of the input data contains field names  
 -d [optional] - indicates the delimiter used in the input data (default is tab delimited)  
--p [optional] - any additional named parameters passed to the template (-p:name:value)  
+-p [optional] - any additional named parameter options passed to the template (-p:name:value)  
 
 Contents of the resultant output file (c:\temp\myoutput.txt):  
 ```
