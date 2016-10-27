@@ -17,6 +17,7 @@ Reference   : {data.ref}
 Description : {data.name} [{data.qty}]    
 >>  
 // end of the template  
+
 ```
 Command to perform the conversion (STELETO -h for help):  
 ```
@@ -58,6 +59,7 @@ RECORD(data, options) ::= <<
 >>  
 FOOTER(options) ::= "</items>"  
 // end of the template  
+
 ```
 Command to perform the conversion:  
 `STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.xml" -t:"c:\tmp\data2xml.stg" -f -d:"," -p:uri:"http://temp1/"` 
@@ -79,3 +81,4 @@ Contents of the resultant output file (c:\tmp\output.xml):
       <quantity>8756</quantity>  
    </item>  
 </items>  
+
