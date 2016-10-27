@@ -20,7 +20,7 @@ Description : {data.name} [{data.qty}]
 ```
 Command to perform the conversion (STELETO -h for help):  
 ```
-cd:\path\to\steleto  
+cd \path\to\steleto  
 STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\myoutput.txt" -t:"c:\tmp\data2text.stg" -f -d:"," `
 ```
 The STELETO parameters may be present in any order:   
