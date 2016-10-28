@@ -105,7 +105,7 @@ STELETO v1.0
 Convert 'mydata.csv' with template 'data2text.stg'
 3 rows converted [time taken: 00:00:00.178]
 
-$ mono ./bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.xml" -t:"data2xml.stg" -f -d:"," 
+$ mono ./bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.xml" -t:"data2xml.stg" -f -d:"," -p:uri:"http://temp1/"
      
 STELETO v1.0 
 Convert 'mydata.csv' with template 'data2xml.stg'
