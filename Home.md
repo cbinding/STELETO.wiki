@@ -24,15 +24,6 @@ Command to perform the conversion (STELETO -h for help):
 cd \path\to\steleto  
 STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.txt" -t:"c:\tmp\data2text.stg" -f -d:"," 
 ```
-The STELETO parameters may be present in any order:   
-```
--i [required] - the name of the input data file (including path)  
--o [required] - the name of the output data file (including path)  
--t [required] - the name of the template file (including path)  
--f [optional] - indicates the first line of the input data contains field names  
--d [optional] - indicates the delimiter used in the input data (default is tab delimited)  
--p [optional] - any additional named parameter options passed to the template (-p:name:value)  
-```
 Contents of the resultant output file (c:\tmp\output.txt):  
 ```
 Reference   : A1234   
@@ -43,6 +34,15 @@ Description : bananas [235]
 
 Reference   : A3456    
 Description : pears [8756]    
+```
+The STELETO parameters may be present in any order:   
+```
+-i [required] - the name of the input data file (including path)  
+-o [required] - the name of the output data file (including path)  
+-t [required] - the name of the template file (including path)  
+-f [optional] - indicates the first line of the input data contains field names  
+-d [optional] - indicates the delimiter used in the input data (default is tab delimited)  
+-p [optional] - any additional named parameter options passed to the template (-p:name:value)  
 ```
 Now an alternative template, to create some XML from the same input data (save as 'c:\tmp\data2xml.stg'):  
 ```xml
