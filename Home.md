@@ -91,5 +91,27 @@ Contents of the resultant output file (c:\tmp\output.xml):
    </item>  
 </items>  
 ```
-###Example of STELETO in use from the command line
+###Example of STELETO in use from the Windows command line
 ![Usage](https://github.com/cbinding/STELETO/blob/master/doc/STELETO-usage.png)
+
+###STELETO also works on Linux!
+Not extensively tested, but the existing compiled application will also run on LINUX (using the mono platform). To test this we created a UBUNTU blank workspace on Cloud9 (see http://c9.io/). We installed the mono platform using the following commands:
+```linux
+sudo apt-get update
+sudo apt-get install mono-complete
+```
+We then uploaded the STELETO /bin/Release directory and the data file and the two .stg templates from the earlier examples, navigated to the directory containing the data file and templates,and typed the following commands:
+```linux
+$ mono ./src/bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.txt" -t:"data2text.stg" -f -d:"," 
+
+STELETO v1.0
+Convert 'mydata.csv' with template 'data2text.stg'
+3 rows converted [time taken: 00:00:00.178]
+
+$ mono ./src/bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.xml" -t:"data2xml.stg" -f -d:"," 
+     
+STELETO v1.0 
+Convert 'mydata.csv' with template 'data2xml.stg'
+3 rows converted [time taken: 00:00:00.311]
+```
+The two output files were created successfully as documented in the earlier examples
