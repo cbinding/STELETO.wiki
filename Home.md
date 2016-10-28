@@ -91,4 +91,5 @@ Contents of the resultant output file (c:\tmp\output.xml):
    </item>  
 </items>  
 ```
+###Example of STELETO in use from the command line
 ![Usage](https://github.com/cbinding/STELETO/blob/master/doc/STELETO-usage.png)
