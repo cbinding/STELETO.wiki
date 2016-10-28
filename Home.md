@@ -100,7 +100,7 @@ Not extensively tested, but the existing compiled application will also run on L
 sudo apt-get update
 sudo apt-get install mono-complete
 ```
-We then uploaded the STELETO /bin/Release directory and the data file and the two .stg templates from the earlier examples, navigated to the directory containing the data file and templates,and typed the following commands:
+We then uploaded the STELETO /bin/Release directory and the data file and the two .stg templates from the earlier examples, navigated to the directory containing the data file and templates, and typed the following commands:
 ```linux
 $ mono ./src/bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.txt" -t:"data2text.stg" -f -d:"," 
 
