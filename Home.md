@@ -1,5 +1,12 @@
 # STELETO wiki
-STELETO is a simple command line application to convert tabular data into other textual formats, via a custom template. It takes a delimited text data file as input, applies the specified template and creates a text file as output. STELETO uses the StringTemplate templating engine, so for further details of the template syntax to use refer to [http://www.stringtemplate.org/](http://www.stringtemplate.org/)
+STELETO is a simple command line application to convert tabular data into other textual formats, via a custom template. It takes a delimited text data file as input, applies the specified template and creates a text file as output. STELETO uses the StringTemplate templating engine "String Template Group" file format, so for further details of the template syntax to use refer to [http://www.stringtemplate.org/](http://www.stringtemplate.org/). STELATO looks for the following named templates and uses them if they are present:
+```  
+* HEADER(options) ::= "" // called once at the start of processing
+* RECORD(data, options) ::= "" // called once per record of the input file
+* FOOTER(options) :: = "" // called once at the end of processing
+```
+'data' contains the named fields from the current row of the input data   
+'options' contains any additional data items passed in via the -p parameter (see below)
 ### Example usage
 Some example comma-delimited text input (save as 'c:\tmp\mydata.csv'):  
 ```
@@ -8,7 +15,7 @@ A1234,apples,5127
 A2345,bananas,235   
 A3456,pears,8756   
 ```
-An example template to be applied to each record in the input data (save as 'c:\tmp\data2text.stg'):  
+An example template to be applied to each record in the input data (save as 'c:\tmp\data2text.stg', ensuring your template finishes with a blank line):  
 ```
 // start of the template  
 delimiters "{", "}"  
@@ -19,7 +26,7 @@ Description : {data.name} [{data.qty}]
 // end of the template  
 
 ```
-Command to perform the conversion (STELETO -h for help):  
+Command to perform the conversion:  
 ```
 cd \path\to\steleto  
 STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.txt" -t:"c:\tmp\data2text.stg" -f -d:"," 
@@ -35,7 +42,8 @@ Description : bananas [235]
 Reference   : A3456    
 Description : pears [8756]    
 ```
-The STELETO parameters may be present in any order:   
+###Parameters
+The STELETO parameters may be present in any order (STELETO -h for help):   
 ```
 -i [required] - the name of the input data file (including path)  
 -o [required] - the name of the output data file (including path)  
@@ -44,7 +52,7 @@ The STELETO parameters may be present in any order:
 -d [optional] - indicates the delimiter used in the input data (default is tab delimited)  
 -p [optional] - any additional named parameter options passed to the template (-p:name:value)  
 ```
-Now an alternative template, to create some XML from the same input data (save as 'c:\tmp\data2xml.stg'):  
+Now an alternative template, to create XML from the same input data (save as 'c:\tmp\data2xml.stg'):  
 ```xml
 // start of the template  
 delimiters "{", "}"  
