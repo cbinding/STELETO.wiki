@@ -8,7 +8,7 @@ A1234,apples,5127
 A2345,bananas,235   
 A3456,pears,8756   
 ```
-An example template to be applied to each row in the input data (save as 'c:\tmp\data2text.stg'):  
+An example template to be applied to each record in the input data (save as 'c:\tmp\data2text.stg'):  
 ```
 // start of the template  
 delimiters "{", "}"  
