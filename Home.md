@@ -91,9 +91,6 @@ Contents of the resultant output file (c:\tmp\output.xml):
    </item>  
 </items>  
 ```
-###Example of STELETO in use from the Windows command line
-![Usage](https://github.com/cbinding/STELETO/blob/master/doc/STELETO-usage.png)
-
 ###STELETO also works on Linux!
 Not extensively tested, but the existing compiled application will also run on LINUX (using the mono platform). To test this we created a UBUNTU blank workspace on Cloud9 (see http://c9.io/). We installed the mono platform using the following commands:
 ```linux
