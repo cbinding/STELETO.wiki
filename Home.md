@@ -1,4 +1,4 @@
-# STELETO wiki
+# Using STELETO
 STELETO is a simple command line application to convert tabular data into other textual formats, via a custom template. It takes a delimited text data file as input, applies the specified template and creates a text file as output. STELETO uses the StringTemplate templating engine "String Template Group" file format, so for further details of the template syntax to use refer to [http://www.stringtemplate.org/](http://www.stringtemplate.org/). STELETO looks for the following named templates and uses them if they are present:
 ```  
 * HEADER(options) ::= "" // called once at the start of processing
@@ -26,7 +26,7 @@ Description : {data.name} [{data.qty}]
 // end of the template  
 
 ```
-Command to perform the conversion:  
+Windows command to perform the conversion:  
 ```
 cd \path\to\steleto  
 STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.txt" -t:"c:\tmp\data2text.stg" -f -d:"," 
@@ -70,7 +70,7 @@ FOOTER(options) ::= "</items>"
 // end of the template  
 
 ```
-Command to perform the conversion:  
+Windows command to perform the conversion:  
 `STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.xml" -t:"c:\tmp\data2xml.stg" -f -d:"," -p:uri:"http://temp1/"` 
 
 Contents of the resultant output file (c:\tmp\output.xml):  
