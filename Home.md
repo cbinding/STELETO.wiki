@@ -52,9 +52,9 @@ Now an alternative template, to create XML from the same input data (save as 'c:
 <?xml version="1.0" encoding="UTF-8"?>  
 <items>  
 {%- for row in data -%}
-   <item rdf:about="{options.uri}{row.ref}">  
-      <description>{data.name}</description>  
-      <quantity>{data.qty}</quantity>  
+   <item rdf:about="{{ options.uri }}{{ row.ref }}">  
+      <description>{{ row.name }}</description>  
+      <quantity>{{ row.qty} }</quantity>  
    </item>  
 {%- endfor -%}
 </items>  
