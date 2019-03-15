@@ -80,7 +80,7 @@ Contents of the resultant output file (c:\path\to\output.xml):
    </item>  
 </items>  
 ```
-###Running STELETO on Linux
+### Running STELETO on Linux
 Not extensively tested, but the existing compiled executable STELETO.exe will also run on LINUX (using the mono platform) without requiring recompilation. To test this we created a UBUNTU blank workspace on Cloud9 (see http://c9.io/). We installed the mono platform using the following commands:
 ```linux
 sudo apt-get update
