@@ -1,37 +1,29 @@
 # Using STELETO
-STELETO is a simple cross-platform command line application to convert tabular data into other textual formats, via a custom template. It takes a delimited text data file as input, applies the specified template and creates a text file as output. STELETO uses the StringTemplate templating engine "String Template Group" file format, so for further details of the template syntax to use refer to [http://www.stringtemplate.org/](http://www.stringtemplate.org/). STELETO looks for the following named templates and uses them if they are present:
-```  
-* HEADER(options) ::= "" // called once at the start of processing
-* RECORD(data, options) ::= "" // called once per record of the input file
-* FOOTER(options) :: = "" // called once at the end of processing
-```
-'data' contains the named fields from the current row of the input data   
-'options' contains any additional data items passed in via the -p parameter (see below)
+STELETO is a simple cross-platform command line application to convert tabular data into other textual formats, via a custom template. It takes a delimited text data file as input, applies the specified template and creates a text file as output. STELETO uses the DotLiquid templating engine, so for further details of the template syntax to use refer to [http://dotliquidmarkup.org/](http://dotliquidmarkup.org/). STELETO passes two objects into the template: 
+* 'data' contains the data read from the delimited data file  
+* 'options' contains any additional data items passed in via the -p parameter (see below)
+
 ### Example usage
-Some example comma-delimited text input (save as 'c:\tmp\mydata.csv'):  
+Some example comma-delimited text input (save as 'c:\path\to\mydata.csv'):  
 ```
 ref,name,qty  
 A1234,apples,5127   
 A2345,bananas,235   
 A3456,pears,8756   
 ```
-An example template to be applied to each record in the input data (save as 'c:\tmp\data2text.stg', ensuring your template finishes with a blank line):  
+An example template to be applied to each record in the input data (save as 'c:\math\to\data2text.liquid':  
 ```
-// start of the template  
-delimiters "{", "}"  
-RECORD(data, options) ::= <<  
-Reference   : {data.ref}  
-Description : {data.name} [{data.qty}]    
->>  
-// end of the template  
-
+{%- for row in data -%}
+Reference   : {row.ref}  
+Description : {row.name} [{row.qty}]    
+{%- endfor -%}
 ```
 Windows command to perform the conversion:  
 ```
 cd \path\to\steleto  
-STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.txt" -t:"c:\tmp\data2text.stg" -f -d:"," 
+STELETO -i:"c:\path\to\mydata.csv" -o:"c:\path\to\output.txt" -t:"c:\path\to\data2text.liquid" -h -d:, 
 ```
-Contents of the resultant output file (c:\tmp\output.txt):  
+Contents of the resultant output file (c:\path\to\output.txt):  
 ```
 Reference   : A1234   
 Description : apples [5127]  
@@ -43,7 +35,7 @@ Reference   : A3456
 Description : pears [8756]    
 ```
 ###Parameters
-The STELETO parameters may be present in any order (STELETO -h for help):   
+The STELETO parameters may be present in any order (STELETO -? for help):   
 ```
 -i [required] - the name of the input data file (including path)  
 -o [required] - the name of the output data file (including path)  
