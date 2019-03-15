@@ -46,7 +46,7 @@ The STELETO command line options may be present in any order, and may be express
 -w|wait [optional] - by default the console would close after processing, this pauses so you can review the output
 -?|help - show all available command line options
 ```
-### Example usage 1
+### Example usage 2
 Now an alternative template, to create XML from the same input data (save as 'c:\path\to\data2xml.liquid'):  
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>  
