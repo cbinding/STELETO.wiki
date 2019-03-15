@@ -3,7 +3,7 @@ STELETO is a simple cross-platform command line application to convert tabular d
 * 'data' contains the data read from the delimited data file  
 * 'options' contains any additional data items passed in via the -p parameter (see below)
 
-### Example usage
+### Example usage 1
 Some example comma-delimited text input (save as 'c:\path\to\mydata.csv'):  
 ```
 ref,name,qty  
@@ -34,38 +34,35 @@ Description : bananas [235]
 Reference   : A3456    
 Description : pears [8756]    
 ```
-###Parameters
-The STELETO parameters may be present in any order (STELETO -? for help):   
+### Command line options
+The STELETO command line options may be present in any order, and may be expressed in a number of ways: (STELETO -? for help):   
 ```
--i [required] - the name of the input data file (including path)  
--o [required] - the name of the output data file (including path)  
--t [required] - the name of the template file (including path)  
--f [optional] - indicates the first line of the input data contains field names  
--d [optional] - indicates the delimiter used in the input data (default is tab delimited)  
--p [optional] - any additional named parameter options passed to the template (-p:name:value)  
+-i|input [required] - the name of the input delimited data file (including path)
+-o|output [required] - the name of the output data file (including path)
+-t|template [required] - the name of the DotLiquid template file (including path)
+-d|delimiter [optional] - the delimiter character used in the input data file (default is tab delimited)
+-p|param [optional] - named parameters, passed through to the template file as 'options.name' (usage -p:name:value e.g. -p:age:"42")
+-h|header [optional] - presence indicates the first line of the input data file is a header row containing field names
+-w|wait [optional] - by default the console would close after processing, this pauses so you can review the output
+-?|help - show all available command line options
 ```
-Now an alternative template, to create XML from the same input data (save as 'c:\tmp\data2xml.stg'):  
+### Example usage 1
+Now an alternative template, to create XML from the same input data (save as 'c:\path\to\data2xml.liquid'):  
 ```xml
-// start of the template  
-delimiters "{", "}"  
-HEADER(options) ::= <<  
 <?xml version="1.0" encoding="UTF-8"?>  
 <items>  
->> 
-RECORD(data, options) ::= <<  
-   <item rdf:about="{options.uri}{data.ref}">  
+{%- for row in data -%}
+   <item rdf:about="{options.uri}{row.ref}">  
       <description>{data.name}</description>  
       <quantity>{data.qty}</quantity>  
    </item>  
->>  
-FOOTER(options) ::= "</items>"  
-// end of the template  
-
+{%- endfor -%}
+</items>  
 ```
 Windows command to perform the conversion:  
-`STELETO -i:"c:\tmp\mydata.csv" -o:"c:\tmp\output.xml" -t:"c:\tmp\data2xml.stg" -f -d:"," -p:uri:"http://temp1/"` 
+`STELETO -i:"c:\path\to\mydata.csv" -o:"c:\path\to\output.xml" -t:"c:\path\to\data2xml.liquid" -h -d:, -p:uri:"http://temp1/"` 
 
-Contents of the resultant output file (c:\tmp\output.xml):  
+Contents of the resultant output file (c:\path\to\output.xml):  
 ```xml
 <?xml version="1.0" encoding="UTF-8"?> 
 <items>  
@@ -89,18 +86,18 @@ Not extensively tested, but the existing compiled executable STELETO.exe will al
 sudo apt-get update
 sudo apt-get install mono-complete
 ```
-We then uploaded the STELETO /bin/Release directory and the data file and the two .stg templates from the earlier examples, navigated to the directory containing the data file and templates, and typed the following commands:
+We then uploaded the STELETO /bin/Release directory and the data file and the two .liquid templates from the earlier examples, navigated to the directory containing the data file and templates, and typed the following commands:
 ```linux
-$ mono ./bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.txt" -t:"data2text.stg" -f -d:"," 
+$ mono ./bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.txt" -t:"data2text.liquid" -h -d:"," 
 
-STELETO v1.0
-Convert 'mydata.csv' with template 'data2text.stg'
+STELETO v2.0
+Convert 'mydata.csv' with template 'data2text.liquid'
 3 rows converted [time taken: 00:00:00.178]
 
-$ mono ./bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.xml" -t:"data2xml.stg" -f -d:"," -p:uri:"http://temp1/"
+$ mono ./bin/Release/STELETO.exe -i:"mydata.csv" -o:"output.xml" -t:"data2xml.liquid" -h -d:"," -p:uri:"http://temp1/"
      
-STELETO v1.0 
-Convert 'mydata.csv' with template 'data2xml.stg'
+STELETO v2.0 
+Convert 'mydata.csv' with template 'data2xml.liquid'
 3 rows converted [time taken: 00:00:00.311]
 ```
 The two output files were created successfully as documented in the earlier examples
