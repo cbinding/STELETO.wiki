@@ -14,8 +14,8 @@ A3456,pears,8756
 An example template to be applied to each record in the input data (save as 'c:\math\to\data2text.liquid':  
 ```
 {%- for row in data -%}
-Reference   : {row.ref}  
-Description : {row.name} [{row.qty}]    
+Reference   : {{ row.ref }}  
+Description : {{ row.name }} [{{ row.qty }}]    
 {%- endfor -%}
 ```
 Windows command to perform the conversion:  
