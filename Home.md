@@ -46,6 +46,9 @@ The STELETO command line options may be present in any order, and may be express
 -w|wait [optional] - by default the console would close after processing, this pauses so you can review the output
 -?|help - show all available command line options
 ```
+
+Note: if your input data file does not have a header row containing field names, STELETO will produce default numbered field names of 'field1', 'field2', 'field3' etc. to identify the fields for use in the template 
+
 ### Example usage 2
 Now an alternative template, to create XML from the same input data (save as 'c:\path\to\data2xml.liquid'):  
 ```xml
