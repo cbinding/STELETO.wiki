@@ -58,17 +58,17 @@ Description : pears [8756]
 ### Command line options
 The STELETO command line options may be present in any order, and may be expressed in a number of ways: (STELETO -? for help):   
 ```
--i|input [required] - the name of the input delimited data file (including path)
+-i|input [required] - the name of the input data file (including path)
 -o|output [required] - the name of the output data file (including path)
 -t|template [required] - the name of the DotLiquid template file (including path)
--d|delimiter [optional] - the delimiter character used in the input data file (default is tab delimited)
+-d|delimiter [optional] - the delimiter character used in the input data file, if applicable  (default is tab delimited)
 -p|param [optional] - named parameters, passed through to the template file as 'options.name' (usage -p:name:value e.g. -p:age:"42")
 -h|header [optional] - presence indicates the first line of the input data file is a header row containing field names
 -w|wait [optional] - by default the console would close after processing, this pauses so you can review the output
 -?|help - show all available command line options
 ```
 
-Note: if your input data file does not have a header row containing field names, STELETO will produce default numbered field names of 'field1', 'field2', 'field3' etc. to identify the fields for use in the template 
+Note: if your input data file is delimited text but does not have a header row containing field names, STELETO will produce default numbered field names of 'field1', 'field2', 'field3' etc. to identify the fields for use in the template 
 
 ### Example usage 2
 Now an alternative template, to create XML from the same input data (save as 'c:\path\to\data2xml.liquid'):  
